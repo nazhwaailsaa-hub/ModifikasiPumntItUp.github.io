@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edukasi Interaktif: Pump It Up EVA Foam 5-Tanda &amp; Aplikasi Nusantara Step</title>
+  <style>
+    :root {
+      --bg-sky: #eff6ff;
+      --bg-warm: #fffbeb;
+      --bg-mint: #ecfdf5;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --amber: #f59e0b;
+      --amber-deep: #b45309;
+      --orange: #ea580c;
+      --sky: #0284c7;
+      --sky-deep: #0369a1;
+      --emerald: #059669;
+      --violet: #7c3aed;
+      --rose: #e11d48;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(245, 158, 11, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(2, 132, 199, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(5, 150, 105, 0.14), transparent 44%),
+        linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-warm) 52%, var(--bg-mint) 100%);
+      line-height: 1.62;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ==================== HEADER / NAV ==================== */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--amber) 0%, var(--orange) 52%, var(--sky) 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.14s ease;
+    }
+
+    .nav-a:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .pill-amber { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill-sky { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .pill-emerald { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .pill-violet { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+
+    .hero h2 {
+      margin: 4px 0 10px;
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .hero h2 span {
+      color: var(--orange);
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.14s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--orange));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #0ea5e9, var(--sky));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+    }
+
+    .btn-soft {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .hero-panel {
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-panel h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .spec-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .spec-item strong {
+      display: block;
+      font-size: 1.02rem;
+      color: #38bdf8;
+    }
+
+    .spec-item span {
+      font-size: 0.77rem;
+      color: #e2e8f0;
+    }
+
+    /* ==================== SECTION ==================== */
+    .section {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 4px 0 0;
+      font-size: 1.42rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 680px;
+    }
+
+    /* ==================== INTERACTIVE EVA MAT ==================== */
+    .mat-sim-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .eva-shell {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 3px solid #334155;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45), var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .eva-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      padding: 0 4px;
+    }
+
+    .eva-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 98px);
+      gap: 12px;
+    }
+
+    .eva-btn {
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      color: #ffffff;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, filter 0.12s ease, box-shadow 0.12s ease;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .eva-btn:hover { filter: brightness(1.08); }
+
+    .eva-btn.selected {
+      transform: translateY(3px) scale(0.97);
+      filter: brightness(1.22);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.65);
+    }
+
+    .pos-kiri-atas { grid-column: 1; grid-row: 1; background: linear-gradient(160deg, #f43f5e, #be123c); }
+    .pos-kanan-atas { grid-column: 3; grid-row: 1; background: linear-gradient(160deg, #0ea5e9, #0369a1); }
+    .pos-tengah-depan { grid-column: 2; grid-row: 2; background: linear-gradient(160deg, #f59e0b, #b45309); }
+    .pos-kiri-bawah { grid-column: 1; grid-row: 3; background: linear-gradient(160deg, #10b981, #047857); }
+    .pos-kanan-bawah { grid-column: 3; grid-row: 3; background: linear-gradient(160deg, #8b5cf6, #5b21b6); }
+
+    .guide-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .guide-top {
+      grid-column: 2;
+      grid-row: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      color: #e2e8f0;
+    }
+
+    .guide-bot {
+      grid-column: 2;
+      grid-row: 3;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+
+    .eva-arrow { font-size: 1.5rem; line-height: 1; }
+    .eva-label { font-size: 0.74rem; }
+    .eva-hint { font-size: 0.64rem; opacity: 0.92; font-weight: 700; }
+
+    .detail-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .detail-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .detail-card strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--sky-deep);
+      margin-bottom: 3px;
+    }
+
+    /* ==================== CARDS & LISTS ==================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 900;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    ul.list-clean {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.89rem;
+    }
+
+    ul.list-clean li span {
+      color: var(--muted);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .step-item {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-item h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ==================== TABLE ==================== */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 0 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .mat-sim-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .eva-grid-5 {
+        grid-template-rows: repeat(3, 84px);
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">PIU</div>
+        <div>
+          <h1 class="brand-title">Edukasi Pump It Up EVA Foam &amp; Aplikasi Nusantara Step</h1>
+          <div class="brand-sub">Matras 5-Tanda EVA Foam • Aplikasi Ritme Lagu Daerah • Cara Pakai &amp; Manfaat</div>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Navigasi bagian halaman">
+        <a class="nav-a" href="#alat-eva">1. Alat EVA Foam</a>
+        <a class="nav-a" href="#aplikasi">2. Aplikasi Nusantara Step</a>
+        <a class="nav-a" href="#cara-pakai">3. Cara Penggunaan</a>
+        <a class="nav-a" href="#manfaat">4. Manfaat</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="pill-row">
+          <span class="pill pill-amber">🦶 Matras EVA Foam 5-Tanda</span>
+          <span class="pill pill-sky">🎶 Nusantara Step</span>
+          <span class="pill pill-emerald">🏫 Edukasi Gerak &amp; Budaya</span>
+        </div>
+        <h2>
+          Penjelasan Lengkap Alat <span>Pump It Up EVA Foam</span> dan Aplikasi <span>Nusantara Step</span>
+        </h2>
+        <p>
+          Halaman edukasi interaktif ini membahas alat latihan ritme berbasis <strong>EVA foam</strong> dengan <strong>5 tanda</strong> (serong ke kanan atas, serong ke kanan bawah, serong ke kiri atas, serong ke kiri bawah, serta tengah menuju depan), penjelasan aplikasi <strong>Nusantara Step — Ritme Sehat Nusantara</strong>, cara penggunaan keduanya, serta manfaatnya.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#alat-eva">🔍 Coba Simulator 5 Tanda</a>
+          <a class="btn btn-sky" href="#cara-pakai">📋 Cara Penggunaan</a>
+          <a class="btn btn-soft" href="#manfaat">💚 Manfaat Alat &amp; Aplikasi</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>Ikhtisar Komponen Utama</h3>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <strong>Bahan EVA Foam</strong>
+            <span>Busa ringan, empuk, meredam benturan, dan mudah ditata</span>
+          </div>
+          <div class="spec-item">
+            <strong>5 Tanda Arah</strong>
+            <span>Serong kanan/kiri atas-bawah + tengah menuju depan</span>
+          </div>
+          <div class="spec-item">
+            <strong>4 Lagu Daerah</strong>
+            <span>Gundul-Gundul Pacul, Rasa Sayange, Si Patokaan, Janger</span>
+          </div>
+          <div class="spec-item">
+            <strong>Auto-Step &amp; Webcam</strong>
+            <span>Mendukung ritme otomatis, kamera 5 zona, &amp; mode ramah kaki</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 1: PRODUK PUMP IT UP EVA FOAM -->
+    <section id="alat-eva" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill pill-amber">BAGIAN 1 • PERANGKAT FISIK</span>
+          <h2>Produk Pump It Up Bahan Dasar EVA Foam (5 Tanda)</h2>
+        </div>
+        <p>
+          Klik salah satu dari lima tanda pada simulasi matras EVA foam di bawah ini untuk melihat posisi arah, pola langkah kaki, dan fungsinya.
+        </p>
+      </div>
+
+      <div class="mat-sim-grid">
+        <div class="eva-shell">
+          <div class="eva-top-bar">
+            <span>MATRAS EVA FOAM • 5 TITIK</span>
+            <span id="mat-status">Pilih tanda pada matras</span>
+          </div>
+
+          <div class="eva-grid-5" role="group" aria-label="Simulator 5 tanda matras EVA foam">
+            <button type="button" class="eva-btn pos-kiri-atas" data-key="kiri_atas">
+              <span class="eva-arrow">↖</span>
+              <span class="eva-label">Serong Kiri Atas</span>
+              <span class="eva-hint">Diagonal depan-kiri</span>
+            </button>
+
+            <div class="guide-cell guide-top">
+              <span>POSISI MENGHADAP</span>
+              <span style="font-size: 0.65rem; color: #94a3b8;">Arah layar / depan</span>
+            </div>
+
+            <button type="button" class="eva-btn pos-kanan-atas" data-key="kanan_atas">
+              <span class="eva-arrow">↗</span>
+              <span class="eva-label">Serong Kanan Atas</span>
+              <span class="eva-hint">Diagonal depan-kanan</span>
+            </button>
+
+            <button type="button" class="eva-btn pos-tengah-depan" data-key="tengah_depan">
+              <span class="eva-arrow">★ ↑</span>
+              <span class="eva-label">Tengah Menuju Depan</span>
+              <span class="eva-hint">Poros tengah ke depan</span>
+            </button>
+
+            <button type="button" class="eva-btn pos-kiri-bawah" data-key="kiri_bawah">
+              <span class="eva-arrow">↙</span>
+              <span class="eva-label">Serong Kiri Bawah</span>
+              <span class="eva-hint">Diagonal belakang-kiri</span>
+            </button>
+
+            <div class="guide-cell guide-bot">
+              <span>▲ MENUJU DEPAN ▲</span>
+              <span style="font-size: 0.64rem; color: #fcd34d;">Arah gerak ke depan</span>
+            </div>
+
+            <button type="button" class="eva-btn pos-kanan-bawah" data-key="kanan_bawah">
+              <span class="eva-arrow">↘</span>
+              <span class="eva-label">Serong Kanan Bawah</span>
+              <span class="eva-hint">Diagonal belakang-kanan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-head">
+            <h3 id="det-title" class="detail-title">★ ↑ Tengah Menuju Depan</h3>
+            <span id="det-tag" class="pill pill-amber">Titik Tengah ke Depan</span>
+          </div>
+
+          <div class="detail-card">
+            <strong>Letak &amp; Arah Tanda</strong>
+            <div id="det-loc">
+              Berada di bagian tengah matras dengan orientasi gerak menuju ke depan (menghadap ke arah layar), berperan sebagai pusat keseimbangan dan arah maju.
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <strong>Teknik Langkah Kaki</strong>
+            <div id="det-step">
+              Digunakan sebagai tumpuan tengah atau langkah maju terukur ke depan sebelum kembali berpindah ke arah serong.
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <strong>Fungsi Latihan</strong>
+            <div id="det-func">
+              Menjaga kestabilan tubuh di tengah pijakan serta membantu mengatur transisi langkah agar tetap rapi dan seimbang.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Karakteristik Bahan Dasar EVA Foam</h3>
+          <p>
+            Alat ini dibuat menggunakan bahan dasar <strong>EVA (Ethylene-Vinyl Acetate) foam</strong> yang bersifat ringan, lentur, dan nyaman untuk aktivitas gerak berulang.
+          </p>
+          <ul class="list-clean">
+            <li><strong>Bantalan empuk:</strong> <span>Membantu meredam hentakan kaki pada permukaan lantai yang keras.</span></li>
+            <li><strong>Ringan &amp; fleksibel:</strong> <span>Mudah dipasang, dipindahkan, dan dirapikan sesuai kebutuhan ruang.</span></li>
+            <li><strong>Praktis dirawat:</strong> <span>Permukaannya mudah dibersihkan dengan lap lembap setelah digunakan.</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Penjelasan Kelima Tanda pada Alat</h3>
+          <p>
+            Konfigurasi 5 tanda bergaya <em>Pump It Up</em> memadukan empat sudut serong dan satu titik tengah yang mengarah ke depan:
+          </p>
+          <ul class="list-clean">
+            <li><strong>Serong ke kanan atas (↗):</strong> <span>Arah diagonal ke depan sisi kanan.</span></li>
+            <li><strong>Serong ke kanan bawah (↘):</strong> <span>Arah diagonal ke belakang sisi kanan.</span></li>
+            <li><strong>Serong ke kiri atas (↖):</strong> <span>Arah diagonal ke depan sisi kiri.</span></li>
+            <li><strong>Serong ke kiri bawah (↙):</strong> <span>Arah diagonal ke belakang sisi kiri.</span></li>
+            <li><strong>Tengah menuju depan (★ / ↑):</strong> <span>Titik tengah dengan orientasi gerak ke depan sebagai pusat tumpuan dan ritme.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: APLIKASI NUSANTARA STEP -->
+    <section id="aplikasi" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill pill-sky">BAGIAN 2 • APLIKASI RITME</span>
+          <h2>Penjelasan Aplikasi Nusantara Step — Ritme Sehat Nusantara</h2>
+        </div>
+        <p>
+          Aplikasi web interaktif yang menampilkan panah ritme bergerak naik menuju garis receptor diiringi melodi lagu daerah Indonesia, pengaturan tempo, deteksi gerak kamera, dan laporan kesehatan tiap level.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>🎶 4 Level Lagu Daerah &amp; Tempo Naik</h3>
+          <p>
+            Tiap level menyajikan lagu daerah dengan tempo bertahap (pada preset <em>Nyaman SMP</em>: 82 → 92 → 102 → 112 BPM):
+          </p>
+          <ul class="list-clean">
+            <li><strong>Level 1:</strong> <span><em>Gundul-Gundul Pacul</em> (Jawa Tengah)</span></li>
+            <li><strong>Level 2:</strong> <span><em>Rasa Sayange</em> (Maluku)</span></li>
+            <li><strong>Level 3:</strong> <span><em>Si Patokaan</em> (Sulawesi Utara)</span></li>
+            <li><strong>Level 4:</strong> <span><em>Janger</em> (Bali)</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🤖 Auto-Step, Webcam 5 Zona &amp; Ramah Kaki</h3>
+          <p>
+            Dirancang agar pengalaman bergerak tetap nyaman dan adaptif:
+          </p>
+          <ul class="list-clean">
+            <li><strong>Auto-Step:</strong> <span>Memicu langkah otomatis saat panah tiba di garis receptor atas.</span></li>
+            <li><strong>Webcam Gerak &amp; Hybrid:</strong> <span>Mendeteksi gerakan pada 5 zona kamera dengan perataan sinyal serta kembali ke Auto-Step jika kamera tidak tersedia.</span></li>
+            <li><strong>Mode Ramah Kaki:</strong> <span>Menjaga jeda antar langkah agar kaki tidak tergesa-gesa.</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🩺 Laporan Kesehatan &amp; Wawasan Budaya</h3>
+          <p>
+            Setelah lagu selesai, aplikasi menampilkan evaluasi dan informasi pendukung:
+          </p>
+          <ul class="list-clean">
+            <li><strong>Statistik level:</strong> <span>Skor, akurasi, max combo, peringkat, dan BPM.</span></li>
+            <li><strong>Laporan kesehatan:</strong> <span>Tingkat intensitas, estimasi kalori, manfaat gerak remaja SMP, dan saran pemulihan.</span></li>
+            <li><strong>Makna budaya:</strong> <span>Latar daerah serta pesan moral dari lagu yang dimainkan.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: CARA PENGGUNAAN -->
+    <section id="cara-pakai" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill pill-emerald">BAGIAN 3 • LANGKAH PRAKTIS</span>
+          <h2>Cara Penggunaan Alat EVA Foam &amp; Aplikasi Nusantara Step</h2>
+        </div>
+        <p>
+          Langkah-langkah berikut membantu menggunakan matras EVA foam dan aplikasi Nusantara Step secara terarah dan aman.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-badge">1</div>
+          <div>
+            <h3>Tata Matras EVA Foam di Area Aman</h3>
+            <p>
+              Letakkan matras 5-tanda berbahan EVA foam di lantai yang rata dan tidak licin dengan ruang gerak cukup di sekelilingnya. Arahkan bagian <strong>tengah menuju depan</strong> ke arah layar perangkat.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">2</div>
+          <div>
+            <h3>Lakukan Pemanasan Ringan</h3>
+            <p>
+              Gerakkan perlahan pergelangan kaki, lutut, pinggul, dan lengan selama 2–3 menit sebelum bermain, serta gunakan alas kaki olahraga atau kaus kaki anti-selip yang nyaman.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">3</div>
+          <div>
+            <h3>Sesuaikan Tempo, Ramah Kaki &amp; Mode</h3>
+            <p>
+              Di aplikasi <strong>Nusantara Step</strong>, pilih preset kecepatan (<em>Santai</em>, <em>Nyaman SMP</em>, atau <em>Cepat</em>), aktifkan <strong>Mode Ramah Kaki</strong> bila ingin jeda gerak lebih lega, pilih mode <strong>Auto-Step</strong>, <strong>Webcam Gerak</strong>, atau <strong>Hybrid</strong>, lalu atur volume.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">4</div>
+          <div>
+            <h3>Ikuti Ritme Panah Menuju Garis Receptor</h3>
+            <p>
+              Pilih level lagu (mulai dari Level 1) dan perhatikan panah yang naik menuju garis receptor di atas. Langkahkan kaki atau gerakkan tubuh sesuai arah tanda serong, tengah menuju depan, dan zona kamera.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">5</div>
+          <div>
+            <h3>Manfaatkan Jeda &amp; Ulang Sesuai Kebutuhan</h3>
+            <p>
+              Gunakan tombol <strong>Jeda</strong> untuk beristirahat sejenak bila napas terasa cepat atau <strong>Ulang</strong> untuk mengulang latihan pada level tertentu.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-badge">6</div>
+          <div>
+            <h3>Baca Laporan Kesehatan &amp; Pendinginan</h3>
+            <p>
+              Periksa <strong>Laporan Kesehatan Level</strong>, estimasi kalori, dan <strong>Makna Budaya</strong> lagu setelah level berakhir, lalu tutup sesi dengan peregangan ringan dan minum air putih.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: MANFAAT ALAT & APLIKASI -->
+    <section id="manfaat" class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill pill-violet">BAGIAN 4 • MANFAAT TERPADU</span>
+          <h2>Manfaat Alat Pump It Up EVA Foam dan Aplikasi Nusantara Step</h2>
+        </div>
+        <p>
+          Penggunaan bersama antara matras EVA foam 5-tanda dan aplikasi Nusantara Step mendukung aktivitas fisik, koordinasi gerak, serta pembelajaran budaya daerah.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Bidang Manfaat</th>
+              <th style="width: 39%;">Manfaat Alat Pump It Up (EVA Foam 5-Tanda)</th>
+              <th style="width: 39%;">Manfaat Aplikasi Nusantara Step</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Aktivitas Fisik &amp; Kebugaran</strong></td>
+              <td>Melatih langkah multi-arah (empat sudut serong dan tengah ke depan) dengan bantalan EVA foam yang membantu meredam benturan pada kaki.</td>
+              <td>Mendukung latihan gerak bertahap melalui tempo BPM per level dan estimasi kalori terbakar sesuai durasi serta mode bermain.</td>
+            </tr>
+            <tr>
+              <td><strong>Koordinasi &amp; Keseimbangan</strong></td>
+              <td>Melatih keseimbangan tubuh dan perpindahan tumpuan dari titik tengah menuju arah serong kiri/kanan atas maupun bawah.</td>
+              <td>Melatih keselarasan visual (panah ke receptor), auditori (irama lagu daerah), dan gerak melalui Auto-Step atau Webcam Gerak 5 zona.</td>
+            </tr>
+            <tr>
+              <td><strong>Pembelajaran Budaya &amp; Karakter</strong></td>
+              <td>Menghadirkan media praktik gerak yang aktif dan terstruktur di lingkungan belajar atau latihan.</td>
+              <td>Mengenalkan lagu-lagu daerah Nusantara (Jawa Tengah, Maluku, Sulawesi Utara, Bali) beserta makna budayanya secara interaktif.</td>
+            </tr>
+            <tr>
+              <td><strong>Kenyamanan &amp; Kemudahan Akses</strong></td>
+              <td>Ringan, mudah dipindahkan, serta memberi permukaan pijakan yang lebih empuk dibanding lantai keras.</td>
+              <td>Dapat digunakan tanpa memencet tombol berkat Auto-Step, dilengkapi Mode Ramah Kaki anti-tergesa, serta memuat panduan kesehatan di akhir level.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <strong>Catatan Kesehatan:</strong> Informasi intensitas dan estimasi kalori pada aplikasi bersifat edukatif. Sesuaikan kecepatan dan durasi latihan dengan kondisi tubuh, serta hentikan latihan apabila muncul rasa pusing atau nyeri.
+      </div>
+    </section>
+
+    <footer>
+      Halaman Edukasi Interaktif • Alat Pump It Up EVA Foam 5-Tanda &amp; Aplikasi Nusantara Step
+    </footer>
+  </div>
+
+  <script>
+    const INFO_5_TANDA = {
+      kiri_atas: {
+        title: '↖ Serong ke Kiri Atas',
+        tag: 'Diagonal Depan-Kiri',
+        loc: 'Terletak di sudut kiri atas matras, mengarah serong ke depan sisi kiri.',
+        step: 'Dilangkahkan ke arah serong kiri atas secara terkontrol sambil menjaga postur tubuh tetap seimbang.',
+        func: 'Melatih kelincahan gerak diagonal ke depan-kiri dan ketepatan arah pandang.'
+      },
+      kanan_atas: {
+        title: '↗ Serong ke Kanan Atas',
+        tag: 'Diagonal Depan-Kanan',
+        loc: 'Terletak di sudut kanan atas matras, mengarah serong ke depan sisi kanan.',
+        step: 'Dilangkahkan ke arah serong kanan atas dengan tumpuan yang stabil tanpa membungkuk berlebihan.',
+        func: 'Melatih kelincahan gerak diagonal ke depan-kanan dan keseimbangan tubuh.'
+      },
+      kiri_bawah: {
+        title: '↙ Serong ke Kiri Bawah',
+        tag: 'Diagonal Belakang-Kiri',
+        loc: 'Terletak di sudut kiri bawah matras, mengarah serong ke belakang sisi kiri.',
+        step: 'Dilakukan dengan langkah mundur serong ke kiri atas bantalan EVA foam yang meredam hentakan.',
+        func: 'Melatih kontrol gerak ke belakang-menyamping dan kesadaran posisi kaki.'
+      },
+      kanan_bawah: {
+        title: '↘ Serong ke Kanan Bawah',
+        tag: 'Diagonal Belakang-Kanan',
+        loc: 'Terletak di sudut kanan bawah matras, mengarah serong ke belakang sisi kanan.',
+        step: 'Dilakukan dengan langkah terarah ke serong kanan bawah sesuai ketukan irama.',
+        func: 'Melatih keseimbangan gerak sisi kanan serta stabilitas sendi pinggul dan lutut.'
+      },
+      tengah_depan: {
+        title: '★ ↑ Tengah Menuju Depan',
+        tag: 'Titik Tengah ke Depan',
+        loc: 'Berada di bagian tengah matras dengan orientasi gerak menuju ke depan (menghadap ke arah layar), berperan sebagai pusat keseimbangan dan arah maju.',
+        step: 'Digunakan sebagai tumpuan tengah atau langkah maju terukur ke depan sebelum kembali berpindah ke arah serong.',
+        func: 'Menjaga kestabilan tubuh di tengah pijakan serta membantu mengatur transisi langkah agar tetap rapi dan seimbang.'
+      }
+    };
+
+    const buttons = Array.from(document.querySelectorAll('.eva-btn'));
+    const statusLabel = document.getElementById('mat-status');
+    const detTitle = document.getElementById('det-title');
+    const detTag = document.getElementById('det-tag');
+    const detLoc = document.getElementById('det-loc');
+    const detStep = document.getElementById('det-step');
+    const detFunc = document.getElementById('det-func');
+
+    function pilihTanda(key) {
+      const info = INFO_5_TANDA[key];
+      if (!info) return;
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle('selected', btn.dataset.key === key);
+      });
+
+      detTitle.textContent = info.title;
+      detTag.textContent = info.tag;
+      detLoc.textContent = info.loc;
+      detStep.textContent = info.step;
+      detFunc.textContent = info.func;
+      statusLabel.textContent = `Tanda terpilih: ${info.tag}`;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => pilihTanda(btn.dataset.key));
+    });
+  </script>
+</body>
+</html>
